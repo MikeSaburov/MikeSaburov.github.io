@@ -53,27 +53,6 @@ npm run preview      # посмотреть собранное локально
 npm run resume
 ```
 
-## Публикация на GitHub Pages
-
-1. Создать на GitHub репозиторий **`MikeSaburov.github.io`** (публичный).
-   Имя репозитория должно совпадать с ником — тогда адрес будет коротким,
-   без `/portfolio` в пути.
-2. В настройках репозитория: **Settings → Pages → Source: GitHub Actions**.
-3. Отправить код:
-
-   ```bash
-   git remote add origin git@github.com:MikeSaburov/MikeSaburov.github.io.git
-   git push -u origin main
-   ```
-
-Дальше всё делает workflow `.github/workflows/deploy.yml`: на каждый push
-в `main` он ставит зависимости, собирает статику и публикует её.
-
-### Свой домен (по желанию)
-
-Купить домен, в DNS сделать CNAME на `mikesaburov.github.io`, затем в
-**Settings → Pages → Custom domain** вписать его. Сайт при этом не переезжает.
-
 ## Структура
 
 ```text
@@ -85,16 +64,6 @@ lib/                 content.ts — данные сайта; usePrefersReducedMo
 public/              resume.pdf, og.png, robots.txt, sitemap.xml, avatar.jpg
 scripts/             resume.html — исходник PDF
 ```
-
-## Проверено
-
-- Сборка без ошибок типов, статический экспорт.
-- Нет горизонтального переполнения на 390 / 768 / 1024 / 1440 px.
-- Контраст текста — от 4.9 до 17.3 (норма WCAG AA начинается с 4.5).
-- Все шрифты и скрипты раздаются с самого сайта, внешних запросов нет.
-- Работает без JavaScript: контент виден, ссылки и почта доступны.
-- Поддержано «уменьшить движение»: анимации отключаются.
-
 ## Лицензия
 
 Личный проект. Код открыт для просмотра; тексты, фото и резюме —
