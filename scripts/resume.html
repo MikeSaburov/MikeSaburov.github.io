@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Сабуров Михаил — резюме</title>
+    <style>
+      /*
+        Публичная версия резюме для сайта.
+        Отличия от версии в папке «Личное»: нет телефона и года рождения —
+        этот файл лежит в открытом доступе и индексируется поисковиками.
+      */
+      @font-face {
+        font-family: "Inter PDF";
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Inter PDF";
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+2000-206F;
+      }
+
+      @page {
+        size: A4;
+        margin: 13mm 15mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter PDF", "Liberation Sans", Arial, sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.42;
+        color: #15191f;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 21pt;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .role {
+        margin: 2pt 0 0;
+        font-size: 11pt;
+        font-weight: 600;
+        color: #0e7490;
+      }
+
+      .tagline {
+        margin: 4pt 0 0;
+        font-size: 9pt;
+        color: #5b6878;
+      }
+
+      .contacts {
+        margin: 7pt 0 0;
+        padding-bottom: 6pt;
+        border-bottom: 1.2pt solid #0e7490;
+        font-size: 9pt;
+        color: #2a333f;
+      }
+
+      .contacts span + span::before {
+        content: "·";
+        margin: 0 5pt;
+        color: #9aa6b4;
+      }
+
+      h2 {
+        margin: 12pt 0 5pt;
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #0e7490;
+        border-bottom: 0.6pt solid #cbd5dd;
+        padding-bottom: 2pt;
+      }
+
+      p {
+        margin: 0 0 4pt;
+      }
+
+      .job {
+        margin-top: 7pt;
+        break-inside: avoid;
+      }
+
+      .job:first-of-type {
+        margin-top: 3pt;
+      }
+
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8pt;
+      }
+
+      .company {
+        font-size: 10.2pt;
+        font-weight: 700;
+      }
+
+      .period {
+        font-size: 8.6pt;
+        color: #5b6878;
+        white-space: nowrap;
+      }
+
+      .position {
+        font-size: 9.2pt;
+        font-weight: 600;
+        color: #0e7490;
+      }
+
+      ul {
+        margin: 3pt 0 0;
+        padding-left: 11pt;
+      }
+
+      li {
+        margin-bottom: 1.6pt;
+      }
+
+      .stack-line {
+        margin-top: 2pt;
+        font-size: 8.4pt;
+        color: #6b7683;
+      }
+
+      .two-col {
+        column-count: 2;
+        column-gap: 14pt;
+      }
+
+      .cert {
+        font-size: 8.8pt;
+        margin-bottom: 2pt;
+        break-inside: avoid;
+      }
+
+      .cert b {
+        color: #0e7490;
+      }
+
+      .skill {
+        margin-bottom: 3pt;
+        font-size: 8.9pt;
+        break-inside: avoid;
+      }
+
+      .skill b {
+        color: #15191f;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Сабуров Михаил Сергеевич</h1>
+    <p class="role">Системный администратор / DevOps</p>
+    <p class="tagline">Информационная безопасность и ИТ-инфраструктура — с 2008 года</p>
+    <p class="contacts">
+      <span>Южно-Сахалинск</span>
+      <span>saburov1985@gmail.com</span>
+      <span>github.com/MikeSaburov</span>
+    </p>
+
+    <h2>О себе</h2>
+    <p>
+      Строю и поддерживаю инфраструктуру так, чтобы она работала предсказуемо: с мониторингом,
+      документацией и автоматизацией, а не «на память». Поднял с нуля ИТ-инфраструктуру
+      производственной площадки — сеть, серверы, виртуализацию, мониторинг. Семь лет отвечал
+      за инженерно-техническую защиту 119 объектов в ТЭК: бюджеты, технические задания,
+      подрядчики, приёмка работ. Развиваюсь в DevOps: Docker, Ansible, CI/CD, Kubernetes
+      и Terraform — сейчас в буткемпе.
+    </p>
+
+    <h2>Опыт работы</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="company">РусГазШельф</span>
+        <span class="period">август 2025 — настоящее время</span>
+      </div>
+      <p class="position">Главный специалист группы по корпоративной безопасности</p>
+      <ul>
+        <li>
+          Обеспечение безопасности персональных данных и конфиденциальной информации:
+          выполнение требований, контроль, отчётность.
+        </li>
+        <li>Внедрение Litoria Desktop 2 и организация защищённой передачи данных по 152-ФЗ.</li>
+        <li>Администрирование DLP-системы InfoWatch Traffic Monitor 7 (сертификат вендора, 2025).</li>
+        <li>Администрирование СКУД и системы видеонаблюдения.</li>
+      </ul>
+      <p class="stack-line">152-ФЗ · InfoWatch TM 7 · Litoria · СКУД · видеонаблюдение</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="company">ООО «Сахалинский Агропромышленный Парк»</span>
+        <span class="period">май 2024 — июль 2025</span>
+      </div>
+      <p class="position">Инженер-программист</p>
+      <ul>
+        <li>
+          Спроектировал и собрал сеть площадки с нуля: около 10 подсетей, маршрутизация,
+          trunk- и access-порты, адресация; объединил все здания оптической линией связи.
+        </li>
+        <li>
+          Поднял VPN-сервер на MikroTik, участвовал в организации GRE-туннеля между филиалами;
+          организовал основной и резервный каналы выхода в интернет.
+        </li>
+        <li>
+          Развернул сервисы: Zabbix (мониторинг), WikiJS (документация), IPAM (учёт адресов),
+          IP-телефония; администрировал Windows Server (AD, DNS, DHCP), VMmanager,
+          СХД Infortrend, межсетевой экран ICS L-1.
+        </li>
+        <li>
+          Вёл техническую документацию и схемы L2/L3, планировал бюджет ИТ и закупки;
+          поддерживал парк из 30 ПК и 10 МФУ.
+        </li>
+      </ul>
+      <p class="stack-line">MikroTik · VLAN · Zabbix · VMmanager · AD/DNS/DHCP · ICS L-1 · Bash</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="company">ООО «ННК-Сахалинморнефтегаз»</span>
+        <span class="period">август 2017 — май 2024</span>
+      </div>
+      <p class="position">Ведущий специалист отдела организации охраны объектов</p>
+      <ul>
+        <li>
+          Инженерно-техническая защита 119 объектов площадью от 100 до 1000 м²
+          в Сахалинской области и Хабаровском крае.
+        </li>
+        <li>
+          Бюджетное планирование, планы закупок и закупочная документация, технические задания,
+          договоры; функциональное руководство подрядными организациями и приёмка работ.
+        </li>
+        <li>
+          Реализованные проекты: модернизация центрального офиса (~500 м²), обеспечение
+          инженерно-техническими средствами охраны НПС «Лазарево» и ПСП «Сахалин-1».
+        </li>
+        <li>
+          256-ФЗ: организация независимой оценки объектов, паспорта безопасности, создание
+          сертификатов ключей проверки электронной подписи.
+        </li>
+      </ul>
+      <p class="stack-line">СКУД · периметр · 256-ФЗ · бюджетирование · закупки · подрядчики</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="company">Институт геологии и геофизики ДВО РАН</span>
+        <span class="period">март 2010 — июль 2017</span>
+      </div>
+      <p class="position">Старший инженер группы ИТ</p>
+      <ul>
+        <li>
+          ИТ-обеспечение института: около 120 пользователей, серверы Windows и Linux, сети,
+          локальные системы управления, видеонаблюдение.
+        </li>
+        <li>
+          Проектирование и прокладка сетей, сборка и обслуживание ПК, установка и сопровождение
+          ПО и периферии.
+        </li>
+        <li>
+          Защита информационных систем персональных данных; тестирование систем и фиксация
+          дефектов; разработка и сопровождение сайта института, система приёма заявок.
+        </li>
+      </ul>
+      <p class="stack-line">Windows Server · Linux · сети · ИСПДн · техдокументация</p>
+    </div>
+
+    <h2>Навыки</h2>
+    <div class="two-col">
+      <p class="skill">
+        <b>Сети:</b> MikroTik, Cisco, Ubiquiti; VLAN (trunk/access), маршрутизация, VPN, GRE,
+        оптические линии, диагностика L2/L3.
+      </p>
+      <p class="skill">
+        <b>Серверы и ОС:</b> Windows Server (AD, DNS, DHCP), Linux (Ubuntu, Astra), VMmanager,
+        СХД Infortrend.
+      </p>
+      <p class="skill">
+        <b>Сервисы:</b> nginx, Zabbix, WikiJS, IPAM, IP-телефония, видеонаблюдение, СКУД.
+      </p>
+      <p class="skill">
+        <b>DevOps:</b> Docker / Compose, Ansible, Bash, Git, CI/CD; в обучении — Kubernetes,
+        Terraform.
+      </p>
+      <p class="skill">
+        <b>Информационная безопасность:</b> 152-ФЗ, 256-ФЗ, InfoWatch TM 7, защита ПДн,
+        паспорта безопасности, аудит.
+      </p>
+      <p class="skill">
+        <b>Разработка:</b> HTML, CSS, JavaScript; базово React и Next.js; PostgreSQL.
+      </p>
+    </div>
+
+    <h2>Образование и сертификаты</h2>
+    <p class="cert">
+      <b>2007</b> — Сахалинский государственный университет, специальность «Информатика».
+    </p>
+    <p class="cert"><b>2026 — н.в.</b> — буткемп по DevOps (Linux, сети, CI/CD, Kubernetes, Terraform).</p>
+    <p class="cert">
+      <b>2025</b> — Huawei ICT Academy: HCIA-Datacom, HCIA-WLAN V3.0, Computer Network.
+    </p>
+    <p class="cert">
+      <b>2025</b> — InfoWatch: администрирование InfoWatch Traffic Monitor 7.
+    </p>
+    <p class="cert">
+      <b>2019</b> — ЧОУ ДПО «Ревизионная школа»: комплексная инженерно-техническая защита
+      предприятия.
+    </p>
+    <p class="cert">
+      <b>2012</b> — Институт «АйТи»: информационная безопасность и защита персональных данных.
+    </p>
+  </body>
+</html>

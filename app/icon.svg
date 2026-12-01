@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Иконка сайта: приглашение терминала на фоне HUD-панели -->
+  <rect width="64" height="64" fill="#090d16" />
+  <rect x="4.5" y="4.5" width="55" height="55" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.45" />
+  <path d="M17 23 L27 32 L17 41" fill="none" stroke="#06b6d4" stroke-width="4.5" stroke-linecap="square" />
+  <rect x="33" y="37" width="15" height="4.5" fill="#10b981" />
+</svg>
