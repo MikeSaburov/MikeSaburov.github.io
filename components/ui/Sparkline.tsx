@@ -15,8 +15,8 @@ import { useEffect, useRef } from "react";
  *     is-armed — линия прячется без анимации.
  *  3. Когда блок попадает в зону видимости, класс снимается: начинается
  *     переход к полной линии.
- *  4. Если наблюдатель почему-то не сработал, через 4 секунды линия
- *     показывается принудительно — «оборванного» графика не будет никогда.
+ *  4. Дальше линия перерисовывается бесконечно раз в 3 секунды: маска
+ *     мгновенно закрывается и снова открывается переходом.
  */
 export function Sparkline({
   series,
@@ -40,15 +40,34 @@ export function Sparkline({
     // Системная настройка «уменьшить движение»: не прячем линию вовсе
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Если график уже виден при загрузке — не мигаем, рисуем сразу
-    const rect = svg.getBoundingClientRect();
-    if (rect.top < window.innerHeight) return;
+    let loop = 0;
+
+    // Раз в 3 секунды: маска закрывается мгновенно и открывается переходом
+    const startLoop = () => {
+      if (loop) return;
+      loop = window.setInterval(() => {
+        svg.classList.add("is-armed");
+        // Принудительный пересчёт стилей, иначе браузер склеит два изменения
+        void svg.getBoundingClientRect();
+        svg.classList.remove("is-armed");
+      }, 3000);
+    };
+
+    // Если график уже на экране при загрузке — сразу запускаем цикл,
+    // без прятания, чтобы линия не мигнула
+    if (svg.getBoundingClientRect().top < window.innerHeight) {
+      startLoop();
+      return () => {
+        if (loop) window.clearInterval(loop);
+      };
+    }
 
     svg.classList.add("is-armed");
 
     const reveal = () => {
       svg.classList.remove("is-armed");
       observer.disconnect();
+      startLoop();
     };
 
     const observer = new IntersectionObserver(
@@ -64,6 +83,7 @@ export function Sparkline({
     return () => {
       observer.disconnect();
       window.clearTimeout(fallback);
+      if (loop) window.clearInterval(loop);
     };
   }, []);
 

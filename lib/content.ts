@@ -348,6 +348,6 @@ export const contacts = {
     { label: "локация", value: "Южно-Сахалинск" },
     { label: "формат", value: "удалённо / гибрид / офис" },
     { label: "ответ", value: "в течение дня" },
-    { label: "резюме", value: "PDF · без телефона" },
+    { label: "резюме", value: "PDF · краткое резюме" },
   ],
 } as const;

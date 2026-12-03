@@ -7,17 +7,19 @@ import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type RenderedLine = { kind: "cmd" | "out"; text: string };
 
-/** Скорость печати, паузы между блоками — в миллисекундах */
-const CHAR_DELAY = 32;
-const LINE_DELAY = 65;
-const BLOCK_PAUSE = 240;
+/** Тайминги анимации, мс */
+const CHAR_DELAY = 34;      // печать символа
+const ERASE_DELAY = 22;     // стирание символа — чуть быстрее печати
+const LINE_DELAY = 65;      // вывод строки результата
+const AFTER_TYPING = 240;   // пауза перед выводом
+const HOLD_RESULT = 2200;   // сколько держим результат на экране
+const AFTER_CLEAR = 420;    // пауза перед следующей командой
 const START_DELAY = 450;
 
 const PROMPT = `${terminal.host}:~$`;
 
 /**
- * Выделение цветом статуса «(healthy)» внутри строки вывода.
- * Возвращаем массив узлов, чтобы сохранить моноширинный текст как есть.
+ * Цвет статуса «(healthy)» внутри строки вывода.
  */
 function highlight(line: string) {
   const marker = "(healthy)";
@@ -34,15 +36,21 @@ function highlight(line: string) {
 }
 
 /**
- * Терминал первого экрана: печатает три команды и их вывод.
- * Анимация — последовательность таймеров без библиотек, вся цепочка
- * отменяется при размонтировании или при нажатии «Повторить».
+ * Терминал первого экрана.
+ *
+ * Цикл бесконечный: команда печатается, выводится результат, потом
+ * командная строка стирается посимвольно, экран очищается и печатается
+ * следующая команда. Так терминал остаётся «живым», а не замирает
+ * после третьей команды.
+ *
+ * При системной настройке «уменьшить движение» показывается статичный
+ * первый результат — без анимации и без цикла.
  */
 export function Terminal() {
   const [lines, setLines] = useState<RenderedLine[]>([]);
   const [partial, setPartial] = useState("");
   const [typing, setTyping] = useState(false);
-  const [finished, setFinished] = useState(false);
+  const [erasing, setErasing] = useState(false);
   const [runId, setRunId] = useState(0);
   const reduced = usePrefersReducedMotion();
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -60,16 +68,15 @@ export function Terminal() {
     setLines([]);
     setPartial("");
     setTyping(false);
-    setFinished(false);
+    setErasing(false);
 
-    // Без анимации — сразу полный вывод
+    // Без анимации — показываем первую команду и её вывод
     if (reduced) {
-      const all: RenderedLine[] = terminal.steps.flatMap((step) => [
-        { kind: "cmd" as const, text: step.cmd },
-        ...step.output.map((text) => ({ kind: "out" as const, text })),
+      const first = terminal.steps[0];
+      setLines([
+        { kind: "cmd", text: first.cmd },
+        ...first.output.map((text) => ({ kind: "out" as const, text })),
       ]);
-      setLines(all);
-      setFinished(true);
       return;
     }
 
@@ -77,10 +84,12 @@ export function Terminal() {
       await wait(START_DELAY);
       if (cancelled) return;
 
-      for (const step of terminal.steps) {
-        if (cancelled) return;
+      let index = 0;
+      while (!cancelled) {
+        const step = terminal.steps[index % terminal.steps.length];
+        index += 1;
 
-        // Печать команды посимвольно
+        // 1. Печать команды посимвольно
         setTyping(true);
         for (let i = 1; i <= step.cmd.length; i += 1) {
           if (cancelled) return;
@@ -89,21 +98,42 @@ export function Terminal() {
         }
         if (cancelled) return;
 
+        // 2. Команда зафиксирована, начинается вывод
         setTyping(false);
-        setLines((prev) => [...prev, { kind: "cmd", text: step.cmd }]);
+        setLines([{ kind: "cmd", text: step.cmd }]);
         setPartial("");
-        await wait(BLOCK_PAUSE);
+        await wait(AFTER_TYPING);
 
-        // Построчный вывод результата
         for (const text of step.output) {
           if (cancelled) return;
           setLines((prev) => [...prev, { kind: "out", text }]);
           await wait(LINE_DELAY);
         }
-        await wait(BLOCK_PAUSE - 60);
-      }
 
-      if (!cancelled) setFinished(true);
+        // 3. Держим результат, чтобы его успели прочитать
+        await wait(HOLD_RESULT);
+        if (cancelled) return;
+
+        // 4. Стираем саму командную строку посимвольно.
+        // Вывод при этом остаётся на экране — видно, что удаляется команда,
+        // а не весь результат.
+        setErasing(true);
+        for (let i = step.cmd.length - 1; i >= 0; i -= 1) {
+          if (cancelled) return;
+          setLines((prev) =>
+            prev.map((line, lineIndex) =>
+              lineIndex === 0 ? { kind: "cmd" as const, text: step.cmd.slice(0, i) } : line,
+            ),
+          );
+          await wait(ERASE_DELAY);
+        }
+        setErasing(false);
+
+        // 5. Экран пуст — цикл начинается заново
+        await wait(AFTER_CLEAR);
+        if (cancelled) return;
+        setLines([]);
+      }
     }
 
     void play();
@@ -154,7 +184,7 @@ export function Terminal() {
         ref={bodyRef}
         className="h-[18rem] overflow-y-auto px-3.5 py-3 font-mono text-[12px] leading-[1.65] text-term-fg sm:h-[21rem] sm:px-4 sm:text-[13px]"
       >
-        {/* Текстовая расшифровка для скринридеров — анимацию они не читают */}
+        {/* Расшифровка для скринридеров: анимацию они не читают */}
         <p className="sr-only">
           {terminal.steps
             .map((step) => `Команда ${step.cmd}. Результат: ${step.output.join(". ")}`)
@@ -175,18 +205,16 @@ export function Terminal() {
             ),
           )}
 
-          {/* Текущая печатаемая команда или мигающий курсор */}
-          {!finished && (
-            <div className="whitespace-pre-wrap break-words">
-              <span className="text-term-prompt">{PROMPT} </span>
-              <span className="font-medium text-term-cmd">{partial}</span>
-              <span
-                className={`ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] bg-accent ${
-                  typing ? "opacity-90" : "animate-pulse"
-                }`}
-              />
-            </div>
-          )}
+          {/* Командная строка: печать, стирание или мигающий курсор */}
+          <div className="whitespace-pre-wrap break-words">
+            <span className="text-term-prompt">{PROMPT} </span>
+            <span className="font-medium text-term-cmd">{partial}</span>
+            <span
+              className={`ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.15em] bg-accent ${
+                typing || erasing ? "opacity-90" : "animate-pulse"
+              }`}
+            />
+          </div>
         </div>
       </div>
 
