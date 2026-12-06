@@ -61,11 +61,24 @@ export const terminal = {
       output: ["Mikhail Saburov | InfoSec & DevOps Engineer"],
     },
     {
-      cmd: 'grep -E "stack|sec" ./node.conf',
-      output: ["Linux, Docker, Nginx, TCP/IP, MikroTik, 152-FZ, Bash"],
+      cmd: "ss -tulpn | grep LISTEN",
+      output: [
+        "tcp   LISTEN 0  4096   0.0.0.0:22    0.0.0.0:*   sshd",
+        "tcp   LISTEN 0  511    0.0.0.0:80    0.0.0.0:*   nginx",
+        "tcp   LISTEN 0  511    0.0.0.0:443   0.0.0.0:*   nginx",
+      ],
     },
     {
-      cmd: 'docker ps --format "table {{.Names}}\\t{{.Status}}"',
+      cmd: "systemctl status nginx --no-pager | head -4",
+      output: [
+        "● nginx.service - A high performance web server",
+        "     Loaded: loaded (/lib/systemd/system/nginx.service; enabled)",
+        "     Active: active (running) since Sat 2026-11-29 21:12:40 +11",
+        "   Main PID: 812 (nginx)",
+      ],
+    },
+    {
+      cmd: 'docker ps --format "table {{.Names}}\t{{.Status}}"',
       output: [
         "NAMES              STATUS",
         "workout-db         Up 12 days (healthy)",
@@ -73,6 +86,17 @@ export const terminal = {
         "menu-db            Up 3 days (healthy)",
         "menu-app           Up 3 days",
       ],
+    },
+    {
+      cmd: "openssl x509 -in /etc/nginx/ssl/home-lab.pem -noout -dates",
+      output: [
+        "notBefore=Nov 15 09:12:00 2026 GMT",
+        "notAfter=Feb 12 09:12:00 2027 GMT",
+      ],
+    },
+    {
+      cmd: "uptime -p",
+      output: ["up 12 days, 4 hours"],
     },
   ],
 } as const;
